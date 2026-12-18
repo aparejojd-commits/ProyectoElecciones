@@ -14,7 +14,11 @@ void iniciar(Escrutinio &e){
 }
 
 
-void configurar(Escrutinio &e, int escanos, float barrera, int censo);
+void configurar(Escrutinio &e, int escanos, float barrera, int censo){
+    e.escanos = escanos;
+    e.barrera = barrera;
+    e.censo = censo;
+}
 
 
 void sumarBlancos(Escrutinio &e, int votos);
@@ -24,22 +28,36 @@ void sumarNulos(Escrutinio &e, int votos);
 
 void sumarVotosPartido(Escrutinio &e, string siglas, int votos);
 
-int numPartidos(Escrutinio e);
+int numPartidos(Escrutinio e){
+    return e.ocupadas;
+}
 
-Partido obtenerPartido(Escrutinio e, int i);
-
-
-int obtenerEscanos(Escrutinio e);
-
-
-float obtenerBarrera(Escrutinio e);
+Partido obtenerPartido(Escrutinio e, int i){
+    return e.partidos[i];
+}
 
 
-int obtenerCenso(Escrutinio e);
+int obtenerEscanos(Escrutinio e){
+    return e.escanos;
+}
 
-int obtenerBlancos(Escrutinio e);
 
-int obtenerNulos(Escrutinio e);
+float obtenerBarrera(Escrutinio e){
+    return e.barrera;
+}
+
+
+int obtenerCenso(Escrutinio e){
+    return e.censo;
+}
+
+int obtenerBlancos(Escrutinio e){
+    return e.blancos;
+}
+
+int obtenerNulos(Escrutinio e){
+    return e.nulos;
+}
 
 int votosValidos(Escrutinio e);
 
