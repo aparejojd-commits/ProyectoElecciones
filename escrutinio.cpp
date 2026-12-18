@@ -31,7 +31,29 @@ void sumarNulos(Escrutinio &e, int votos){
 }
 
 void sumarVotosPartido(Escrutinio &e, string siglas, int votos){
+    int i = 0;
+    bool enc = false;
+    while(i < e.ocupadas && !enc){
+        if(verSiglas(e.partidos[i]) == siglas){
+            enc = true;
+        } else {
+            i++;
+        }
+    }
+    if (enc){
+        if(votos > 0){
+            incrementarVotos(e.partidos[i], votos);
+        }
+    } else{
+        if( e.ocupadas < MAX_PARTIDOS){
+            iniciar(e.partidos[e.ocupadas], siglas);
+            if(votos > 0){
+                incrementarVotos(e.partidos[e.ocupadas], votos);
     
+            }
+            e.ocupadas++;
+        }
+    }
 }
 
 int numPartidos(Escrutinio e){
@@ -65,9 +87,17 @@ int obtenerNulos(Escrutinio e){
     return e.nulos;
 }
 
-int votosValidos(Escrutinio e);
+int votosValidos(Escrutinio e){
+    int votosTotales = e.blancos;
+    for(int i = 0; i < e.ocupadas;i++){
+        votosTotales = votosTotales + verVotos(e.partidos[i]);
+    }
+    return votosTotales;
+}
 
-int votosEmitidos(Escrutinio e);
+int votosEmitidos(Escrutinio e){
+    return votosValidos(e) + e.nulos;
+}
 
 float participacion(Escrutinio e);
 
