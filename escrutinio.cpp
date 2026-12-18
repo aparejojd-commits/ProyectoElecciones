@@ -21,12 +21,18 @@ void configurar(Escrutinio &e, int escanos, float barrera, int censo){
 }
 
 
-void sumarBlancos(Escrutinio &e, int votos);
+void sumarBlancos(Escrutinio &e, int votos){
+    votos = votos + e.blancos;
+}
 
 
-void sumarNulos(Escrutinio &e, int votos);
+void sumarNulos(Escrutinio &e, int votos){
+    votos = votos + e.nulos;
+}
 
-void sumarVotosPartido(Escrutinio &e, string siglas, int votos);
+void sumarVotosPartido(Escrutinio &e, string siglas, int votos){
+    
+}
 
 int numPartidos(Escrutinio e){
     return e.ocupadas;
