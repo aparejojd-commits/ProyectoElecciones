@@ -132,7 +132,7 @@ bool cargarFichero(Escrutinio &e, string nombreFichero);
 
 //PRE: { 0 <= i < e.ocupadas }
 //POST: { Devuelve true si los votos del partido en la posición i son mayores o
-//        iguales que votosBarrera(e) (equivalente a porcentaje >= e.barrera sin
+//        iguales que votosBarrera(e) (equivalente a porcentaje > e.barrera sin
 //        errores de redondeo en coma flotante); devuelve false en caso contrario }
 //Complejidad: O(n), siendo n = e.ocupadas (llama a votosBarrera)
 bool superaBarrera(Escrutinio e, int i);
