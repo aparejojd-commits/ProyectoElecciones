@@ -1,0 +1,12 @@
+# Ejecutables y objetos compilados
+*.exe
+*.o
+*.obj
+
+# Carpetas de compilación
+Debug/
+Release/
+
+# Carpeta del entorno de desarrollo (Eclipse)
+.metadata/
+ 
