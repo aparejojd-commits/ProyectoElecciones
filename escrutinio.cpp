@@ -99,9 +99,28 @@ int votosEmitidos(Escrutinio e){
     return votosValidos(e) + e.nulos;
 }
 
-float participacion(Escrutinio e);
+float participacion(Escrutinio e){
+    float resul = 0;
+    resul = votosEmitidos(e) * 100.0 / e.censo;
+    return resul;
+}
 
-float porcentajePartido(Escrutinio e, string siglas);
+float porcentajePartido(Escrutinio e, string siglas){
+    float porcentaje = 0.0;
+    bool enc = false;
+    int i = 0;
+    while(i < e.ocupadas && !enc){
+        if(verSiglas(e.partidos[i]) == siglas){
+           enc = true;
+        } else {
+            i++;
+        }
+    }
+    if(enc){
+        porcentaje = verVotos(e.partidos[i]) * 100.0 / votosValidos(e);
+    }
+    return porcentaje;
+}
 
 int votosBarrera(Escrutinio e);
 
