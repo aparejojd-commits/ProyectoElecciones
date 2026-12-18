@@ -3,8 +3,6 @@
 #include "partido.h"
 using namespace std;
 
-typedef Partido Tvector[10];
-
 
 void iniciar(Partido &p, string siglas){
     p.siglas=siglas;
