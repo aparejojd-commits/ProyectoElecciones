@@ -1,0 +1,13 @@
+Electores: 1500
+Votos emitidos: 1034
+Votos en blanco: 12
+Votos nulos: 40
+Participación: 68.93%
+Votos válidos: 994
+Barrera electoral: 4.00% (40 votos)
+
+PBBB;420;42.25
+PEEE;350;35.21
+PDDD;130;13.08
+PAAA;52;5.23
+PCCC;30;3.02

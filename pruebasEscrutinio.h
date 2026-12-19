@@ -57,4 +57,30 @@ void pruebasModificarPartido(Escrutinio &e);
 //Prueba1---Se intenta cargar "no_existe.txt"; debe devolver false y no modificar el escrutinio previo
 void pruebasCargarFichero(Escrutinio &e);
 
+//Prueba para comprobar que generarResumen crea correctamente el fichero de salida y controla rutas invalidas
+//Prueba1---Se configura un escrutinio con los datos de ejemplo (4 escanos, 3.0%, 1500 electores, blancos=12, nulos=40 y 5 partidos desordenados)
+//          y se llama a generarResumen("resumen_prueba.txt"); debe devolver true (despues se debe abrir el .txt para verificar el formato y los 2 decimales)
+//Prueba2---Se llama a generarResumen con una ruta inexistente ("carpeta_falsa/resumen.txt"); debe devolver false
+void pruebasGenerarResumen(Escrutinio &e);
+
+//Prueba para comprobar que generarResumen funciona en el caso frontera de no haber ningun partido registrado
+//Prueba1---Se configura un escrutinio sin partidos (solo 100 electores, 10 blancos, 5 nulos) y se vuelca a "resumen_vacio_prueba.txt";
+//          debe devolver true y generar unicamente las estadisticas globales sin lineas de partidos
+void pruebasGenerarResumenVacio(Escrutinio &e);
+
+//Prueba para comprobar que filtrarPorBarrera ordena los partidos de mayor a menor y solo deja los que superan o igualan la barrera
+//Prueba1---Con votosValidos=994 y barrera=3.0 (corte exacto en 30 votos):
+//          "PBBB"=420, "PEEE"=350, "PDDD"=130, "PAAA"=52, "PCCC"=30 (justo en el limite), "PZZZ"=12 (no llega)
+//          Tras filtrar, nFiltrados debe ser 5, ordenados de mayor a menor, y "PZZZ" no debe aparecer
+//Prueba2---Ningun partido supera una barrera del 50.0% (con 4 partidos al 25% cada uno); nFiltrados debe ser 0
+void pruebasFiltrarPorBarrera(Escrutinio &e);
+
+//Prueba para comprobar que generarReparto realiza bien el metodo D'Hondt y genera reparto.txt
+//Prueba1---Reparto completo del ejemplo del enunciado: 4 escanos, barrera 3.0%, 994 validos
+//          (PBBB=420, PEEE=350, PDDD=130, PAAA=52, PCCC=30 -> PDDD, PAAA y PCCC superan la barrera pero obtienen 0 escanos)
+//          Se vuelca a "reparto_prueba.txt"; debe devolver true (revisar el fichero para verificar 2, 2, 0, 0, 0 y cocientes)
+//Prueba2---Caso frontera donde ningun partido supera la barrera (barrera 90.0%); se vuelca a "reparto_vacio_prueba.txt" y debe devolver true
+//Prueba3---Ruta invalida ("carpeta_falsa/reparto.txt"); debe devolver false
+void pruebasGenerarReparto(Escrutinio &e);
+
 #endif

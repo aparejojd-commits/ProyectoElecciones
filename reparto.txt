@@ -1,0 +1,12 @@
+ASIGNACIÓN
+Escaño 1: PBBB (cociente: 420.00)
+Escaño 2: PEEE (cociente: 350.00)
+Escaño 3: PBBB (cociente: 210.00)
+Escaño 4: PEEE (cociente: 175.00)
+Escaño 5: PBBB (cociente: 140.00)
+
+COMPOSICIÓN FINAL
+PBBB;3
+PEEE;2
+PDDD;0
+PAAA;0
