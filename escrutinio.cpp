@@ -1,6 +1,8 @@
 #include <string>
 #include "partido.h"
 #include "escrutinio.h"
+#include <cmath> 
+#include <fstream>
 
 using namespace std;
 
@@ -22,12 +24,12 @@ void configurar(Escrutinio &e, int escanos, float barrera, int censo){
 
 
 void sumarBlancos(Escrutinio &e, int votos){
-    votos = votos + e.blancos;
+    e.blancos=e.blancos+votos;
 }
 
 
 void sumarNulos(Escrutinio &e, int votos){
-    votos = votos + e.nulos;
+    e.nulos=e.nulos+votos;
 }
 
 void sumarVotosPartido(Escrutinio &e, string siglas, int votos){
@@ -122,12 +124,68 @@ float porcentajePartido(Escrutinio e, string siglas){
     return porcentaje;
 }
 
-int votosBarrera(Escrutinio e);
+int votosBarrera(Escrutinio e){
+    float votosB=ceil((votosValidos(e)*obtenerBarrera(e))/100.0);
+    return (int)votosB;
+}
 
-void ordenarPorVotos(Escrutinio &e);
+void ordenarPorVotos(Escrutinio &e){
+    int i=0;
+    for(i;i<e.ocupadas-1;i++){
+        int max=i;
+        for (int j=i+1; j < e.ocupadas; j++){
+            if(verVotos(e.partidos[j]) > verVotos(e.partidos[max])){
+                max=j;
+            }
+        }
+        if (max!=i){
+            Partido aux=e.partidos[i];
+            e.partidos[i]=e.partidos[max];
+            e.partidos[max]=aux;
+        }
+    }
+}
 
-void modificarPartido(Escrutinio &e, int i, Partido p);
+void modificarPartido(Escrutinio &e, int i, Partido p){
+    e.partidos[i]=p;
+}
 
-bool cargarFichero(Escrutinio &e, string nombreFichero);  
+bool cargarFichero(Escrutinio &e, string nombreFichero){
+    ifstream fich;
+    fich.open(nombreFichero);
+    bool ok=fich.is_open();
+    if(ok){
+        iniciar(e);
+        int escanos;
+        float barrera;
+        int censo;
+        fich>>escanos;
+        fich>>barrera;
+        fich>>censo;
+        configurar(e,escanos,barrera,censo);
+        string mesa;
+        string siglas;
+        int votos;
+        while (getline(fich>>ws,mesa,';')){
+            getline(fich>>ws,siglas,';');
+            fich>>votos;
+            if (siglas=="BLANCOS"){
+                sumarBlancos(e,votos);
+            }else if(siglas=="NULOS"){
+                sumarNulos(e,votos);
+            }else{
+                sumarVotosPartido(e,siglas,votos);
+            }
+        }
+        fich.close();
+    }
+    return ok;
+}
 
-bool superaBarrera(Escrutinio e, int i);
+bool superaBarrera(Escrutinio e, int i){
+    bool supera=false;
+    if(verVotos(e.partidos[i]) >= votosBarrera(e)){
+        supera=true;
+    }
+    return supera;
+}
