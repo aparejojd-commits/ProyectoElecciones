@@ -162,20 +162,22 @@ bool cargarFichero(Escrutinio &e, string nombreFichero){
         fich>>escanos;
         fich>>barrera;
         fich>>censo;
+        fich.ignore();
         configurar(e,escanos,barrera,censo);
         string mesa;
         string siglas;
         int votos;
-        while (getline(fich>>ws,mesa,';')){
-            getline(fich>>ws,siglas,';');
+        while (getline(fich,mesa,';')){
+            getline(fich,siglas,';');
             fich>>votos;
+            fich.ignore();
             if (siglas=="BLANCOS"){
                 sumarBlancos(e,votos);
             }else if(siglas=="NULOS"){
                 sumarNulos(e,votos);
-            }else{
-                sumarVotosPartido(e,siglas,votos);
-            }
+            }else   if (siglas != "") {
+                    sumarVotosPartido(e, siglas, votos);
+                }
         }
         fich.close();
     }
