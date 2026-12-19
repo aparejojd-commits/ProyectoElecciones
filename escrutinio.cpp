@@ -175,9 +175,9 @@ bool cargarFichero(Escrutinio &e, string nombreFichero){
                 sumarBlancos(e,votos);
             }else if(siglas=="NULOS"){
                 sumarNulos(e,votos);
-            }else{
-                sumarVotosPartido(e,siglas,votos);
-            }
+            }else   if (siglas != "") {
+                    sumarVotosPartido(e, siglas, votos);
+                }
         }
         fich.close();
     }
