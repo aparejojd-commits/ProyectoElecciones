@@ -114,8 +114,8 @@ int votosBarrera(Escrutinio e);
 //PRE: { }
 //POST: { Ordena los partidos de e de mayor a menor número de votos:
 //        para todo i en [0, e.ocupadas - 2], votos(e.partidos[i]) >= votos(e.partidos[i+1]).
-//        NOTA: En caso de empate a votos, el criterio de desempate queda pendiente
-//        de confirmación en el foro (dejar un comentario TODO en el .cpp). }
+//        En caso de empate a votos, el criterio de desempate queda pendiente
+//        de confirmación en el foro}
 //Complejidad: O(n^2), siendo n = e.ocupadas
 void ordenarPorVotos(Escrutinio &e);
 
