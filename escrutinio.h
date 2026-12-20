@@ -20,7 +20,7 @@ struct Escrutinio{
     int nulos;
 };
 
-//PRE: { }
+//PRE: {}
 //POST: { Deja el escrutinio vacio (e.ocupadas == 0, e.escanos == 0, 
 //        e.barrera == 0.0, e.censo == 0, e.blancos == 0,e.nulos == 0) }
 //Complejidad: O(1)

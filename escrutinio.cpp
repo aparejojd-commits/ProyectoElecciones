@@ -207,7 +207,7 @@ bool generarResumen(Escrutinio e, string nombreFichero) {
         salida << "Votos nulos: " << obtenerNulos(e) << endl;
         salida << "Participación: " << participacion(e) << "%" << endl;
         salida << "Votos válidos: " << votosValidos(e) << endl;
-        salida << "Barrera electoral: " << obtenerBarrera(e) << "% (" << votosBarrera(e) << " votos)" << endl << endl;
+        salida << "Barrera electoral: " << obtenerBarrera(e) << "% (" << votosBarrera(e) << " votos)" << endl;
 
         for (int i = 0; i < numPartidos(e); i++) {
             Partido p = obtenerPartido(e, i);

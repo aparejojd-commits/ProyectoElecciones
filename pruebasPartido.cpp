@@ -1,6 +1,6 @@
 #include <string>
 #include <iostream>
-#include "pruebaspartido.h"
+#include "pruebasPartido.h"
 
 
 void pruebasIniciarYVer(Partido &p,string siglas){
