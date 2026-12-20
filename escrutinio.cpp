@@ -3,6 +3,7 @@
 #include "escrutinio.h"
 #include <cmath> 
 #include <fstream>
+#include <iomanip>
 
 using namespace std;
 
@@ -190,4 +191,77 @@ bool superaBarrera(Escrutinio e, int i){
         supera=true;
     }
     return supera;
+}
+
+bool generarResumen(Escrutinio e, string nombreFichero) {
+    ofstream salida(nombreFichero);
+    bool ok = salida.is_open();
+
+    if (ok) {
+        ordenarPorVotos(e);
+
+        salida << fixed << setprecision(2);
+        salida << "Electores: " << obtenerCenso(e) << endl;
+        salida << "Votos emitidos: " << votosEmitidos(e) << endl;
+        salida << "Votos en blanco: " << obtenerBlancos(e) << endl;
+        salida << "Votos nulos: " << obtenerNulos(e) << endl;
+        salida << "Participación: " << participacion(e) << "%" << endl;
+        salida << "Votos válidos: " << votosValidos(e) << endl;
+        salida << "Barrera electoral: " << obtenerBarrera(e) << "% (" << votosBarrera(e) << " votos)" << endl << endl;
+
+        for (int i = 0; i < numPartidos(e); i++) {
+            Partido p = obtenerPartido(e, i);
+            salida << verSiglas(p) << ";" << verVotos(p) << ";" << porcentajePartido(e, verSiglas(p)) << endl;
+        }
+        salida.close();
+    }
+    return ok;
+}
+
+void filtrarPorBarrera(Escrutinio e, VPartido filtrados, int &nFiltrados){
+    nFiltrados = 0;
+    ordenarPorVotos(e);
+    for(int i = 0; i < numPartidos(e); i++){
+        if(superaBarrera(e, i)){
+            filtrados[nFiltrados] = obtenerPartido(e, i);
+            nFiltrados++;
+        }
+    }
+}
+
+bool generarReparto(Escrutinio e, string nombreFichero){
+    VPartido filtrados;
+    int nFiltrados = 0;
+    filtrarPorBarrera(e, filtrados, nFiltrados);
+
+    ofstream salida(nombreFichero);
+    bool ok = salida.is_open();
+    if(ok){
+        salida << fixed << setprecision(2);
+        salida << "ASIGNACIÓN" << endl;
+
+        if(nFiltrados > 0){
+            for(int j = 1; j <= obtenerEscanos(e); j++){
+                int posMax = 0;
+                float cocMax = calcularCociente(filtrados[posMax]);
+                for(int k = 1; k < nFiltrados; k++){
+                    float coc = calcularCociente(filtrados[k]);
+                    if(coc > cocMax){
+                        cocMax = coc;
+                        posMax = k;
+                    }
+                }
+                incrementarEscanos(filtrados[posMax]);
+                salida << "Escaño " << j << ": " << verSiglas(filtrados[posMax]) << " (cociente: " << cocMax << ")" << endl;
+            }
+        }
+
+        salida << "" << endl;
+        salida << "COMPOSICIÓN FINAL" << endl;
+        for(int i = 0; i < nFiltrados; i++){
+            salida << verSiglas(filtrados[i]) << ";" << verEscanos(filtrados[i]) << endl;
+        }
+        salida.close();
+    }
+    return ok;
 }

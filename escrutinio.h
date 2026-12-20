@@ -137,4 +137,24 @@ bool cargarFichero(Escrutinio &e, string nombreFichero);
 //Complejidad: O(n), siendo n = e.ocupadas (llama a votosBarrera)
 bool superaBarrera(Escrutinio e, int i);
 
+// PRE = { e está configurado correctamente y nombreFichero es un nombre válido de fichero de salida }
+// POST = { genera el fichero de texto nomFichero con la información formateada del resumen del escrutinio }
+// COMPLEJIDAD = O(n^2) debido a la ordenación previa de los n partidos, seguida de un volcado O(n)
+bool generarResumen(Escrutinio e, string nombreFichero);
+
+//PRE: { }
+//POST: { Ordena los partidos de e de mayor a menor numero de votos y copia en
+//        'filtrados' unicamente aquellos que superan la barrera electoral,
+//        guardando en 'nFiltrados' cuantos han quedado }
+//Complejidad: O(n^2), siendo n = e.ocupadas (por la llamada a ordenarPorVotos)
+void filtrarPorBarrera(Escrutinio e, VPartido filtrados, int &nFiltrados);
+
+//PRE: { nombreFichero != "" }
+//POST: { Filtra los partidos de e por la barrera electoral, ejecuta el reparto
+//        de escaños mediante el metodo D'Hondt, genera el fichero reparto.txt
+//        con la asignacion paso a paso y la composicion final (con 2 decimales),
+//        y devuelve true si se abrio y escribio correctamente; false en caso contrario }
+//Complejidad: O(n^2 + N * n), siendo n = e.ocupadas y N = e.escanos
+bool generarReparto(Escrutinio e, string nombreFichero);
+
 #endif

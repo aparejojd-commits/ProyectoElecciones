@@ -1,5 +1,4 @@
 #include <iostream>
-#include <cmath>
 #include "pruebasEscrutinio.h"
 
 void pruebasIniciarEscrutinio(Escrutinio &e){
@@ -152,4 +151,108 @@ void pruebasCargarFichero(Escrutinio &e){
         cout<<"Prueba1-Error al controlar fichero inexistente"<<endl;
     }
     cout<<"Cargar Fichero-Pruebas finalizadas"<<endl;
+}
+
+void pruebasGenerarResumen(Escrutinio &e){
+    iniciar(e);
+    configurar(e, 4, 3.0, 1500);
+    sumarBlancos(e, 12);
+    sumarNulos(e, 40);
+    sumarVotosPartido(e, "PDDD", 130);
+    sumarVotosPartido(e, "PBBB", 420);
+    sumarVotosPartido(e, "PAAA", 52);
+    sumarVotosPartido(e, "PEEE", 350);
+    sumarVotosPartido(e, "PCCC", 30);
+
+    bool ok1 = generarResumen(e, "resumen_prueba.txt");
+    if(!ok1){
+        cout<<"Prueba1-Error al generar resumen_prueba.txt"<<endl;
+    }
+
+    bool ok2 = generarResumen(e, "carpeta_falsa/resumen.txt");
+    if(ok2){
+        cout<<"Prueba2-Error al no detectar ruta invalida en generarResumen"<<endl;
+    }
+    cout<<"Generar Resumen-Pruebas finalizadas (revisar manualmente resumen_prueba.txt)"<<endl;
+}
+
+void pruebasGenerarResumenVacio(Escrutinio &e){
+    iniciar(e);
+    configurar(e, 2, 5.0, 100);
+    sumarBlancos(e, 10);
+    sumarNulos(e, 5);
+
+    bool ok = generarResumen(e, "resumen_vacio_prueba.txt");
+    if(!ok){
+        cout<<"Prueba1-Error al generar resumen_vacio_prueba.txt"<<endl;
+    }
+    cout<<"Generar Resumen Vacio-Pruebas finalizadas (revisar manualmente resumen_vacio_prueba.txt)"<<endl;
+}
+
+void pruebasFiltrarPorBarrera(Escrutinio &e){
+    VPartido filtrados;
+    int nFiltrados = 0;
+
+    iniciar(e);
+    configurar(e, 4, 3.0, 1500);
+    sumarVotosPartido(e, "PDDD", 130);
+    sumarVotosPartido(e, "PZZZ", 12);
+    sumarVotosPartido(e, "PBBB", 420);
+    sumarVotosPartido(e, "PCCC", 30);
+    sumarVotosPartido(e, "PAAA", 52);
+    sumarVotosPartido(e, "PEEE", 350);
+
+    filtrarPorBarrera(e, filtrados, nFiltrados);
+    if(nFiltrados!=5 ||
+       verSiglas(filtrados[0])!="PBBB" ||
+       verSiglas(filtrados[1])!="PEEE" ||
+       verSiglas(filtrados[2])!="PDDD" ||
+       verSiglas(filtrados[3])!="PAAA" ||
+       verSiglas(filtrados[4])!="PCCC"){
+        cout<<"Prueba1-Error al filtrar por barrera (limite exacto y orden)"<<endl;
+    }
+
+    iniciar(e);
+    configurar(e, 4, 50.0, 1000);
+    sumarVotosPartido(e, "PAAA", 25);
+    sumarVotosPartido(e, "PBBB", 25);
+    sumarVotosPartido(e, "PCCC", 25);
+    sumarVotosPartido(e, "PDDD", 25);
+    filtrarPorBarrera(e, filtrados, nFiltrados);
+    if(nFiltrados!=0){
+        cout<<"Prueba2-Error al filtrar cuando ningun partido supera la barrera"<<endl;
+    }
+    cout<<"Filtrar por Barrera-Pruebas finalizadas"<<endl;
+}
+
+void pruebasGenerarReparto(Escrutinio &e){
+    iniciar(e);
+    configurar(e, 4, 3.0, 1500);
+    sumarBlancos(e, 12);
+    sumarNulos(e, 40);
+    sumarVotosPartido(e, "PDDD", 130);
+    sumarVotosPartido(e, "PBBB", 420);
+    sumarVotosPartido(e, "PAAA", 52);
+    sumarVotosPartido(e, "PEEE", 350);
+    sumarVotosPartido(e, "PCCC", 30);
+
+    bool ok1 = generarReparto(e, "reparto_prueba.txt");
+    if(!ok1){
+        cout<<"Prueba1-Error al generar reparto_prueba.txt"<<endl;
+    }
+
+    iniciar(e);
+    configurar(e, 4, 90.0, 1000);
+    sumarVotosPartido(e, "PAAA", 50);
+    sumarVotosPartido(e, "PBBB", 50);
+    bool ok2 = generarReparto(e, "reparto_vacio_prueba.txt");
+    if(!ok2){
+        cout<<"Prueba2-Error al generar reparto_vacio_prueba.txt"<<endl;
+    }
+
+    bool ok3 = generarReparto(e, "carpeta_falsa/reparto.txt");
+    if(ok3){
+        cout<<"Prueba3-Error al no detectar ruta invalida en generarReparto"<<endl;
+    }
+    cout<<"Generar Reparto-Pruebas finalizadas (revisar manualmente reparto_prueba.txt)"<<endl;
 }
